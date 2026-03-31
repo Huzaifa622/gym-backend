@@ -1,0 +1,107 @@
+﻿
+> gym-server@0.0.1 start
+> nest start
+
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +36ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMailerModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:51 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMailerCoreModule dependencies initialized[39m[38;5;3m +713ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMailModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseCoreModule dependencies initialized[39m[38;5;3m +40ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +9ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTrainerModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTraineeModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mClassModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlanModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPaymentModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdminModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/}:[39m[38;5;3m +51ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/verify-otp, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/set-password, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/resend-otp, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/refresh, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/logout, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminController {/api/admin}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/create-trainer, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/create-trainee, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trainers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/trainees, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/plans, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/plans, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTrainerController {/api/trainer}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainer/profile, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainer/profile, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainer/profile/picture, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainer/classes, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainer/trainees, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainer/schedule, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTraineeController {/api/trainee}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainee/profile, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainee/profile, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainee/plan, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainee/classes, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainee/classes/:id/enroll, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainee/classes/:id/unenroll, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trainee/payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mClassController {/api/classes}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/classes, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/classes, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/classes/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/classes/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/classes/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/classes/:id/enrollments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPlanController {/api/plans}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentController {/api/payments}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 11916  - [39m18/03/2026, 1:30:52 am [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +5ms[39m
+Application is running on: await app.getUrl()
+####################################
+CRITICAL ERROR CAUGHT BY FILTER:
+TypeError: Cannot set property query of #<IncomingMessage> which has only a getter
+    at C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\express-mongo-sanitize\index.js:113:18
+    at Array.forEach (<anonymous>)
+    at C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\express-mongo-sanitize\index.js:110:44
+    at Layer.handleRequest (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:342:13)
+    at C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:297:9
+    at processParams (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:582:12)
+    at next (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:291:5)
+    at internalNext (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\helmet\index.cjs:531:6)
+    at xXssProtectionMiddleware (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\helmet\index.cjs:311:3)
+TypeError: Cannot set property query of #<IncomingMessage> which has only a getter
+    at C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\express-mongo-sanitize\index.js:113:18
+    at Array.forEach (<anonymous>)
+    at C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\express-mongo-sanitize\index.js:110:44
+    at Layer.handleRequest (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:342:13)
+    at C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:297:9
+    at processParams (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:582:12)
+    at next (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\router\index.js:291:5)
+    at internalNext (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\helmet\index.cjs:531:6)
+    at xXssProtectionMiddleware (C:\Users\thuza\OneDrive\Desktop\projec\gym-server\node_modules\helmet\index.cjs:311:3)
+####################################
