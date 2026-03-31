@@ -96,3 +96,39 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+
+# App Configuration
+PORT=3000
+NODE_ENV=development
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+
+# Database (MongoDB Localhost)
+MONGODB_URI=mongodb://localhost:27017/gym-management
+
+# Admin Configuration (Initial Seeding)
+ADMIN_EMAIL=admin@gym.com
+ADMIN_PASSWORD=AdminPass123!
+ADMIN_NAME=Super Admin
+
+# JWT Secrets (Local Development Hardcopies)
+JWT_ACCESS_SECRET=local_access_secret_do_not_use_in_prod_123!
+JWT_REFRESH_SECRET=local_refresh_secret_do_not_use_in_prod_456!
+JWT_SETUP_SECRET=local_setup_secret_do_not_use_in_prod_789!
+JWT_ACCESS_EXPIRATION=15m
+JWT_REFRESH_EXPIRATION=7d
+JWT_SETUP_EXPIRATION=1h
+OTP_EXPIRATION=24h
+
+# Mail Configuration (Placeholders)
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USER=thuzaifa07@gmail.com
+MAIL_PASS=hwox cwvr rpvd qssb
+MAIL_FROM=thuzaifa07@gmail.com
+
+# Cloudinary Configuration (Placeholders)
+CLOUDINARY_CLOUD_NAME=placeholder_cloud_name
+CLOUDINARY_API_KEY=placeholder_api_key
+CLOUDINARY_API_SECRET=placeholder_api_secret
+
