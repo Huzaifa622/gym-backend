@@ -8,6 +8,7 @@ import { Trainer, TrainerSchema } from '../schemas/trainer.schema';
 import { Trainee, TraineeSchema } from '../schemas/trainee.schema';
 import { Plan, PlanSchema } from '../schemas/plan.schema';
 import { Payment, PaymentSchema } from '../schemas/payment.schema';
+import { GymClass, GymClassSchema } from '../schemas/class.schema';
 import { MailModule } from '../mail/mail.module';
 
 @Module({
@@ -18,6 +19,7 @@ import { MailModule } from '../mail/mail.module';
       { name: Trainee.name, schema: TraineeSchema },
       { name: Plan.name, schema: PlanSchema },
       { name: Payment.name, schema: PaymentSchema },
+      { name: GymClass.name, schema: GymClassSchema },
     ]),
     MailModule,
     ConfigModule,

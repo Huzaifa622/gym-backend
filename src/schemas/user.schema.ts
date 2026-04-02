@@ -20,6 +20,9 @@ export class User {
   @Prop({ unique: true, index: true, required: true })
   email: string;
 
+  @Prop({ required: true })
+  name: string;
+
   @Prop({ select: false })
   password?: string;
 

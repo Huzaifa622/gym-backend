@@ -1,7 +1,7 @@
 import { Controller, Post, Get, Body, UseGuards, HttpCode, HttpStatus, Param, Put, Delete } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { AdminService } from './admin.service';
-import { CreateTrainerDto, CreateTraineeDto, CreatePlanDto } from './dto/admin.dtos';
+import { CreateTrainerDto, CreateTraineeDto, CreatePlanDto, AssignTrainerDto } from './dto/admin.dtos';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
@@ -70,5 +70,18 @@ export class AdminController {
   @ApiOperation({ summary: 'Get detailed finance reports and transactions' })
   async getFinance() {
     return this.adminService.getFinance();
+  }
+
+  @Put('assign-trainer')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Assign trainee to trainer with trainer fees' })
+  async assignTrainer(@Body() dto: AssignTrainerDto) {
+    return this.adminService.assignTrainer(dto);
+  }
+
+  @Get('classes')
+  @ApiOperation({ summary: 'Get all classes (admin read-only)' })
+  async getClasses() {
+    return this.adminService.getClasses();
   }
 }

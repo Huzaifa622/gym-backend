@@ -20,6 +20,7 @@ export class SeedService implements OnApplicationBootstrap {
   private async seedAdmin() {
     const adminEmail = this.configService.get<string>('ADMIN_EMAIL');
     const adminPassword = this.configService.get<string>('ADMIN_PASSWORD');
+    const adminName = this.configService.get<string>('ADMIN_NAME') || 'Super Admin';
 
     const adminExists = await this.userModel.findOne({ role: UserRole.ADMIN });
 
@@ -30,6 +31,7 @@ export class SeedService implements OnApplicationBootstrap {
       const adminUser = new this.userModel({
         userId: uuidv4(),
         email: adminEmail,
+        name: adminName,
         password: hashedPassword,
         role: UserRole.ADMIN,
         isVerified: true,

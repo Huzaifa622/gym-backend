@@ -5,6 +5,7 @@ import { CreateClassDto, UpdateClassDto } from './dto/classes.dtos';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { UserRole } from '../schemas/user.schema';
 import { ObjectIdPipe } from '../common/pipes/object-id.pipe';
 import { Types } from 'mongoose';
@@ -17,11 +18,11 @@ export class ClassController {
   constructor(private readonly classService: ClassService) {}
 
   @Post()
-  @Roles(UserRole.ADMIN, UserRole.TRAINER)
+  @Roles(UserRole.TRAINER)
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Create a new class' })
-  async createClass(@Body() dto: CreateClassDto) {
-    return this.classService.createClass(dto);
+  @ApiOperation({ summary: 'Create a new class (trainers only)' })
+  async createClass(@Body() dto: CreateClassDto, @CurrentUser() user: any) {
+    return this.classService.createClass(dto, user.userId);
   }
 
   @Get()
@@ -39,20 +40,21 @@ export class ClassController {
   }
 
   @Put(':id')
-  @Roles(UserRole.ADMIN, UserRole.TRAINER)
-  @ApiOperation({ summary: 'Update class details' })
+  @Roles(UserRole.TRAINER)
+  @ApiOperation({ summary: 'Update class details (trainers only)' })
   async updateClass(
     @Param('id', ObjectIdPipe) id: Types.ObjectId,
     @Body() dto: UpdateClassDto,
+    @CurrentUser() user: any,
   ) {
-    return this.classService.updateClass(id.toString(), dto);
+    return this.classService.updateClass(id.toString(), dto, user.userId);
   }
 
   @Delete(':id')
-  @Roles(UserRole.ADMIN)
-  @ApiOperation({ summary: 'Delete class' })
-  async deleteClass(@Param('id', ObjectIdPipe) id: Types.ObjectId) {
-    return this.classService.deleteClass(id.toString());
+  @Roles(UserRole.TRAINER)
+  @ApiOperation({ summary: 'Delete class (trainers only)' })
+  async deleteClass(@Param('id', ObjectIdPipe) id: Types.ObjectId, @CurrentUser() user: any) {
+    return this.classService.deleteClass(id.toString(), user.userId);
   }
 
   @Get(':id/enrollments')

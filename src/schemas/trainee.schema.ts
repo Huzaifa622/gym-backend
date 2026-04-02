@@ -26,6 +26,9 @@ export class Trainee {
   @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'Trainer' })
   trainerId?: Trainer;
 
+  @Prop({ min: 0 })
+  trainerFees?: number;
+
   @Prop({ required: true, default: Date.now })
   joiningDate: Date;
 

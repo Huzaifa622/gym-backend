@@ -12,11 +12,6 @@ export class CreateClassDto {
   @IsDateString()
   scheduledTime: string;
 
-  @ApiProperty({ example: 'trainer_id_123', description: 'Associated trainer ID' })
-  @IsString()
-  @IsNotEmpty()
-  trainerId: string;
-
   @ApiProperty({ example: 20, description: 'Maximum capacity for this class' })
   @IsNumber()
   capacity: number;

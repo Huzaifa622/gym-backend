@@ -70,6 +70,11 @@ export class CreateTraineeDto {
   @IsNotEmpty()
   email: string;
 
+  @ApiProperty({ example: 'Jane Smith', description: 'Full name of the trainee' })
+  @IsString()
+  @IsNotEmpty()
+  name: string;
+
   @ApiProperty({ example: 100, description: 'Membership/Plan fees' })
   @IsNumber()
   @IsNotEmpty()
@@ -84,4 +89,21 @@ export class CreateTraineeDto {
   @IsString()
   @IsOptional()
   trainerId?: string;
+}
+
+export class AssignTrainerDto {
+  @ApiProperty({ example: 'trainee_id_123', description: 'The unique ID of the trainee' })
+  @IsString()
+  @IsNotEmpty()
+  traineeId: string;
+
+  @ApiProperty({ example: 'trainer_id_789', description: 'The unique ID of the trainer' })
+  @IsString()
+  @IsNotEmpty()
+  trainerId: string;
+
+  @ApiProperty({ example: 50, description: 'Trainer fees for this assignment' })
+  @IsNumber()
+  @IsNotEmpty()
+  trainerFees: number;
 }

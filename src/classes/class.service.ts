@@ -14,13 +14,13 @@ export class ClassService {
     @InjectModel(Trainer.name) private trainerModel: Model<TrainerDocument>,
   ) {}
 
-  async createClass(dto: CreateClassDto) {
-    const trainer = await this.trainerModel.findById(dto.trainerId).exec();
-    if (!trainer) throw new NotFoundException('Trainer not found');
+  async createClass(dto: CreateClassDto, currentUserId: string) {
+    const trainer = await this.trainerModel.findOne({ userId: new Types.ObjectId(currentUserId) } as any).exec();
+    if (!trainer) throw new NotFoundException('Trainer profile not found');
 
     const newClass = new this.classModel({
       ...dto,
-      trainerId: new Types.ObjectId(dto.trainerId),
+      trainerId: trainer._id,
       scheduledTime: new Date(dto.scheduledTime),
     });
     return newClass.save();
@@ -36,19 +36,36 @@ export class ClassService {
     return gymClass;
   }
 
-  async updateClass(id: string, dto: UpdateClassDto) {
+  async updateClass(id: string, dto: UpdateClassDto, currentUserId: string) {
+    const trainer = await this.trainerModel.findOne({ userId: new Types.ObjectId(currentUserId) } as any).exec();
+    if (!trainer) throw new NotFoundException('Trainer profile not found');
+
+    const gymClass = await this.classModel.findById(id).exec();
+    if (!gymClass) throw new NotFoundException('Class not found');
+    
+    if (gymClass.trainerId.toString() !== trainer._id.toString()) {
+      throw new NotFoundException('You can only update your own classes');
+    }
+
     const updateData: any = { ...dto };
-    if (dto.trainerId) updateData.trainerId = new Types.ObjectId(dto.trainerId);
     if (dto.scheduledTime) updateData.scheduledTime = new Date(dto.scheduledTime);
 
-    const gymClass = await this.classModel.findByIdAndUpdate(id, updateData, { new: true }).exec();
-    if (!gymClass) throw new NotFoundException('Class not found');
-    return gymClass;
+    const updatedClass = await this.classModel.findByIdAndUpdate(id, updateData, { new: true }).exec();
+    return updatedClass;
   }
 
-  async deleteClass(id: string) {
-    const gymClass = await this.classModel.findByIdAndDelete(id).exec();
+  async deleteClass(id: string, currentUserId: string) {
+    const trainer = await this.trainerModel.findOne({ userId: new Types.ObjectId(currentUserId) } as any).exec();
+    if (!trainer) throw new NotFoundException('Trainer profile not found');
+
+    const gymClass = await this.classModel.findById(id).exec();
     if (!gymClass) throw new NotFoundException('Class not found');
+    
+    if (gymClass.trainerId.toString() !== trainer._id.toString()) {
+      throw new NotFoundException('You can only delete your own classes');
+    }
+
+    await this.classModel.findByIdAndDelete(id).exec();
     return { message: 'Class deleted successfully' };
   }
 

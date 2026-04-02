@@ -9,8 +9,9 @@ import { Trainer, TrainerDocument } from '../schemas/trainer.schema';
 import { Trainee, TraineeDocument } from '../schemas/trainee.schema';
 import { Plan, PlanDocument } from '../schemas/plan.schema';
 import { Payment, PaymentDocument } from '../schemas/payment.schema';
+import { GymClass, GymClassDocument } from '../schemas/class.schema';
 import { MailService } from '../mail/mail.service';
-import { CreateTrainerDto, CreateTraineeDto } from './dto/admin.dtos';
+import { CreateTrainerDto, CreateTraineeDto, AssignTrainerDto } from './dto/admin.dtos';
 
 @Injectable()
 export class AdminService {
@@ -20,11 +21,12 @@ export class AdminService {
     @InjectModel(Trainee.name) private traineeModel: Model<TraineeDocument>,
     @InjectModel(Plan.name) private planModel: Model<PlanDocument>,
     @InjectModel(Payment.name) private paymentModel: Model<PaymentDocument>,
+    @InjectModel(GymClass.name) private classModel: Model<GymClassDocument>,
     private mailService: MailService,
     private configService: ConfigService,
   ) { }
 
-  private async createInitialUser(email: string, role: UserRole) {
+  private async createInitialUser(email: string, name: string, role: UserRole) {
     const existing = await this.userModel.findOne({ email }).exec();
     if (existing) {
       throw new ConflictException('Email already in use');
@@ -48,6 +50,7 @@ export class AdminService {
       userId: uuidv4(),
       role,
       email,
+      name,
       password: placeholderPassword,
       isVerified: false,
       otp: hashedOtp,
@@ -63,7 +66,7 @@ export class AdminService {
   }
 
   async createTrainer(dto: CreateTrainerDto) {
-    const user = await this.createInitialUser(dto.email, UserRole.TRAINER);
+    const user = await this.createInitialUser(dto.email, dto.name, UserRole.TRAINER);
 
     const trainer = new this.trainerModel({
       trainerId: uuidv4(),
@@ -89,7 +92,7 @@ export class AdminService {
       if (!trainer) throw new NotFoundException('Trainer not found');
     }
 
-    const user = await this.createInitialUser(dto.email, UserRole.TRAINEE);
+    const user = await this.createInitialUser(dto.email, dto.name, UserRole.TRAINEE);
 
     const trainee = new this.traineeModel({
       userId: user._id,
@@ -103,11 +106,11 @@ export class AdminService {
   }
 
   async getTrainers() {
-    return this.trainerModel.find().populate('userId', 'email isVerified').exec();
+    return this.trainerModel.find().populate('userId', 'email name isVerified').exec();
   }
 
   async getTrainees() {
-    return this.traineeModel.find().populate('userId', 'email isVerified').populate('planId').populate('trainerId').exec();
+    return this.traineeModel.find().populate('userId', 'email name isVerified').populate('planId').populate('trainerId').exec();
   }
 
   // Basic endpoints for Plans
@@ -172,5 +175,23 @@ export class AdminService {
       ...stats,
       transactions,
     };
+  }
+
+  async assignTrainer(dto: AssignTrainerDto) {
+    const trainee = await this.traineeModel.findById(dto.traineeId).exec();
+    if (!trainee) throw new NotFoundException('Trainee not found');
+
+    const trainer = await this.trainerModel.findById(dto.trainerId).exec();
+    if (!trainer) throw new NotFoundException('Trainer not found');
+
+    trainee.trainerId = trainer._id as any;
+    trainee.trainerFees = dto.trainerFees;
+    await trainee.save();
+
+    return { message: 'Trainee assigned to trainer successfully' };
+  }
+
+  async getClasses() {
+    return this.classModel.find().populate('trainerId', 'name specialty level').exec();
   }
 }
