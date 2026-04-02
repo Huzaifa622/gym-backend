@@ -2,8 +2,6 @@ import { Controller, Post, Body, UseGuards, Req, HttpCode, HttpStatus, Unauthori
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { VerifyOtpDto, SetPasswordDto, LoginDto, ResendOtpDto } from './dto/auth.dtos';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { SkipThrottle, Throttle } from '@nestjs/throttler';
 
 @ApiTags('Auth')
@@ -11,8 +9,6 @@ import { SkipThrottle, Throttle } from '@nestjs/throttler';
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-    private readonly jwtService: JwtService,
-    private readonly configService: ConfigService,
   ) {}
 
   @Post('verify-otp')
@@ -33,18 +29,7 @@ export class AuthController {
       throw new UnauthorizedException('Missing setup token');
     }
     const token = authHeader.split(' ')[1];
-    try {
-      const payload = this.jwtService.verify(token, {
-        secret: this.configService.get<string>('jwt.setupSecret'),
-      });
-      if (payload.purpose !== 'setup' || payload.email !== dto.email) {
-        throw new UnauthorizedException('Invalid setup token');
-      }
-    } catch (error) {
-      throw new UnauthorizedException('Invalid or expired setup token');
-    }
-
-    return this.authService.setPassword(dto);
+    return this.authService.setPassword(dto, token);
   }
 
   @Post('login')
@@ -60,27 +45,6 @@ export class AuthController {
   @ApiOperation({ summary: 'Resend OTP to email' })
   async resendOtp(@Body() dto: ResendOtpDto) {
     return this.authService.resendOtp(dto);
-  }
-
-  @Post('refresh')
-  @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Refresh Tokens' })
-  async refresh(@Body('refreshToken') refreshToken: string) {
-    if (!refreshToken) throw new UnauthorizedException('Refresh token is required');
-    try {
-      const payload = this.jwtService.verify(refreshToken, {
-        secret: this.configService.get<string>('jwt.refreshSecret'),
-      });
-      // A full DB check should be performed here realistically, optionally avoiding circular logic
-      return this.authService.generateTokens({
-        userId: payload.sub,
-        role: payload.role,
-        email: payload.email,
-        // Mock to satisfy UserDocument parameter subset required by generateTokens
-      } as any);
-    } catch (e) {
-      throw new UnauthorizedException('Invalid refresh token');
-    }
   }
 
   @Post('logout')

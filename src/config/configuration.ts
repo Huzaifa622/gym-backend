@@ -4,10 +4,8 @@ export default () => ({
     uri: process.env.MONGODB_URI,
   },
   jwt: {
-    accessSecret: process.env.JWT_ACCESS_SECRET,
-    accessExpiry: process.env.JWT_ACCESS_EXPIRY,
-    refreshSecret: process.env.JWT_REFRESH_SECRET,
-    refreshExpiry: process.env.JWT_REFRESH_EXPIRY,
+    secret: process.env.JWT_SECRET,
+    expiry: process.env.JWT_EXPIRATION,
     setupSecret: process.env.JWT_SETUP_SECRET,
     setupExpiry: process.env.JWT_SETUP_EXPIRY,
   },

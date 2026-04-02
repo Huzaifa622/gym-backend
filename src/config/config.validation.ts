@@ -4,11 +4,8 @@ export const configValidationSchema = Joi.object({
   PORT: Joi.number().default(3000),
   MONGODB_URI: Joi.string().required(),
   
-  JWT_ACCESS_SECRET: Joi.string().required(),
-  JWT_ACCESS_EXPIRY: Joi.string().default('15m'),
-  
-  JWT_REFRESH_SECRET: Joi.string().required(),
-  JWT_REFRESH_EXPIRY: Joi.string().default('7d'),
+  JWT_SECRET: Joi.string().required(),
+  JWT_EXPIRATION: Joi.string().default('1d'),
   
   JWT_SETUP_SECRET: Joi.string().required(),
   JWT_SETUP_EXPIRY: Joi.string().default('10m'),

@@ -2,6 +2,10 @@ import { IsEmail, IsNotEmpty, IsNumber, IsString, IsEnum, ValidateNested, IsArra
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 import { TrainerLevel } from '../../schemas/trainer.schema';
+import { CreatePlanDto } from '../../plans/dto/plans.dtos';
+
+// Re-export for backward compatibility
+export { CreatePlanDto };
 
 class AvailabilityDto {
   @ApiProperty({ example: 'Monday', description: 'Day of the week' })
@@ -58,28 +62,6 @@ export class CreateTrainerDto {
   @IsEnum(TrainerLevel)
   @IsNotEmpty()
   level: TrainerLevel;
-}
-
-export class CreatePlanDto {
-  @ApiProperty({ example: 'Gold Plan', description: 'Name of the subscription plan' })
-  @IsString()
-  @IsNotEmpty()
-  planName: string;
-
-  @ApiProperty({ example: 500, description: 'Fees for the plan' })
-  @IsNumber()
-  @IsNotEmpty()
-  fees: number;
-
-  @ApiProperty({ example: 30, description: 'Duration of the plan in days' })
-  @IsNumber()
-  @IsNotEmpty()
-  duration: number;
-
-  @ApiProperty({ enum: ['basic', 'standard', 'premium', 'custom'], example: 'standard', description: 'Type of the plan' })
-  @IsString()
-  @IsNotEmpty()
-  planType: string;
 }
 
 export class CreateTraineeDto {

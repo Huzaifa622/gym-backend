@@ -3,10 +3,28 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
-import mongoSanitize from 'express-mongo-sanitize';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 import { ConfigService } from '@nestjs/config';
+
+// Sanitization function to prevent NoSQL injection
+function sanitizeData(obj: any): any {
+  if (obj === null || obj === undefined) return obj;
+  if (typeof obj !== 'object') return obj;
+  if (Array.isArray(obj)) {
+    return obj.map((item) => sanitizeData(item));
+  }
+  const sanitized: any = {};
+  for (const key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      // Replace $ and . in keys to prevent NoSQL injection
+      const sanitizedKey = key.replace(/(?:^|\.)\$|\.|\[/g, '_');
+      const value = obj[key];
+      sanitized[sanitizedKey] = typeof value === 'object' ? sanitizeData(value) : value;
+    }
+  }
+  return sanitized;
+}
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -14,6 +32,19 @@ async function bootstrap() {
 
   // Security Middlewares
   app.use(helmet());
+
+  // Custom sanitization middleware (avoids express-mongo-sanitize readonly issue)
+  app.use((req: any, res: any, next: any) => {
+    // Sanitize body
+    if (req.body) {
+      req.body = sanitizeData(req.body);
+    }
+    // Sanitize params
+    if (req.params) {
+      req.params = sanitizeData(req.params);
+    }
+    next();
+  });
 
   // CORS
   const allowedOrigins = '*';

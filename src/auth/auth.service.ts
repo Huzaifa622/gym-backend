@@ -55,7 +55,18 @@ export class AuthService {
     };
   }
 
-  async setPassword({ email, newPassword }: SetPasswordDto) {
+  async setPassword({ email, newPassword }: SetPasswordDto, setupToken: string) {
+    try {
+      const payload = this.jwtService.verify(setupToken, {
+        secret: this.configService.get<string>('jwt.setupSecret'),
+      });
+      if (payload.purpose !== 'setup' || payload.email !== email) {
+        throw new UnauthorizedException('Invalid setup token');
+      }
+    } catch (e) {
+      if (e instanceof UnauthorizedException) throw e;
+      throw new UnauthorizedException('Invalid or expired setup token');
+    }
     const user = await this.userModel.findOne({ email }).exec();
     if (!user) {
       throw new NotFoundException('User not found');
@@ -116,23 +127,13 @@ export class AuthService {
   }
 
   async generateTokens(user: UserDocument) {
-    const payload = { sub: user.userId, role: user.role, email: user.email };
+    const payload = { sub: user.userId, userId: user._id, role: user.role, email: user.email };
 
-    const [accessToken, refreshToken] = await Promise.all([
-      this.jwtService.signAsync(payload, {
-        secret: this.configService.get<string>('jwt.accessSecret'),
-        expiresIn: this.configService.get<string>('jwt.accessExpiry') as any,
-      }),
-      this.jwtService.signAsync(payload, {
-        secret: this.configService.get<string>('jwt.refreshSecret'),
-        expiresIn: this.configService.get<string>('jwt.refreshExpiry') as any,
-      }),
-    ]);
+    const token = await this.jwtService.signAsync(payload, {
+      secret: this.configService.get<string>('jwt.secret'),
+      expiresIn: this.configService.get<string>('jwt.expiry') as any,
+    });
 
-    return {
-      accessToken,
-      refreshToken,
-      role: user.role,
-    };
+    return { token, role: user.role };
   }
 }
